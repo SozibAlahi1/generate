@@ -11,7 +11,7 @@ interface SettingsPanelProps {
     savedSize: string;
     isProcessing: boolean;
     canDownload: boolean;
-    user: { name: string } | null;
+    user: { name?: string | null } | null;
     usageCount: number;
     limit?: number;
     isPremium?: boolean;
@@ -46,7 +46,7 @@ export default function SettingsPanel({
                     <div className="mb-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-2xl border border-blue-100 dark:border-blue-800">
                         <div className="flex items-center gap-3">
                             <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-500 to-indigo-500 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-blue-500/30">
-                                {user.name.charAt(0).toUpperCase()}
+                                {user.name?.charAt(0).toUpperCase() || "U"}
                             </div>
                             <div>
                                 <p className="text-xs text-slate-500 dark:text-slate-400 font-bold uppercase">স্বাগতম,</p>
